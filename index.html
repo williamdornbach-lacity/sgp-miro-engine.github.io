@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGP Masterplan Logic Engine</title>
+  <script src="https://miro.com/app/static/sdk/v2/miro.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font-size: 13px; }
+    h1 { font-size: 15px; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 11px; margin-bottom: 10px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    button {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 6px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; cursor: pointer;
+    }
+    button:hover { background: #f1f5f9; }
+    button.active { background: var(--green); color: #fff; border-color: var(--green); }
+    button.secondary { width: 100%; background: #eff6ff; border-color: #bfdbfe; color: var(--blue); }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { background: #f1f5f9; padding: 8px; border-radius: 6px; }
+    .kpi-label { font-size: 10px; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .dp-item { border-top: 1px solid #e2e8f0; padding: 8px 0; }
+    .dp-item:first-child { border-top: none; padding-top: 0; }
+    .dp-title { font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+    select { width: 100%; padding: 5px; border-radius: 5px; border: 1px solid var(--border); font-size: 11px; }
+    ul { margin: 4px 0 0; padding-left: 16px; font-size: 11px; color: var(--muted); }
+    li { margin-bottom: 3px; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    #status { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>South Griffith Park ROM Engine</h1>
+  <div class="sub">Jan 2030 Escalated Hard Cost &amp; Dependency Evaluator</div>
+
+  <div class="card">
+    <div style="font-weight:600; margin-bottom:6px;">1. Load Masterplan Scenario Preset</div>
+    <div class="btn-row">
+      <button id="btn-alt_1_strengthen" onclick="applyScenario('alt_1_strengthen')">1: Strengthen<br>$306.02M</button>
+      <button id="btn-alt_2_reconnect" onclick="applyScenario('alt_2_reconnect')">2: Reconnect<br>$402.04M</button>
+      <button id="btn-alt_3_transform" onclick="applyScenario('alt_3_transform')">3: Transform<br>$799.05M</button>
+    </div>
+    <button class="secondary" onclick="syncBoardBindings(true)">Re-Scan Board &amp; Update Summary Note</button>
+    <div id="status">Initializing Miro Web SDK...</div>
+  </div>
+
+  <div class="card">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Escalated ROM (2030)</div>
+        <div class="kpi-val" id="kpi-cost">$0.00M</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Park Acreage</div>
+        <div class="kpi-val" id="kpi-acres">0.0 ac</div>
+      </div>
+    </div>
+    <div style="margin-top:8px;">
+      <span id="scenario-match-badge" class="badge badge-ok">Custom Combination</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:600; margin-bottom:4px;">2. Decision Nodes (Click Canvas or Toggle Below)</div>
+    <div id="dp-controls"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:600; color:var(--amber);">Triggered Agency &amp; Cross-Area Dependencies</div>
+    <ul id="dep-list"></ul>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:600; color:var(--red);">Active ROM Exclusions (Off-Site / Separate Budget)</div>
+    <ul id="excl-list"></ul>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

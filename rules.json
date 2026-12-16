@@ -1,0 +1,632 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": {
+    "name": "South Griffith Park Masterplan Scenarios",
+    "reference": "20260317.110b",
+    "estimateDate": "2026-12-14",
+    "escalationStartDate": "Jan 2030",
+    "escalationRate": 0.1442,
+    "markups": {
+      "designContingency": 0.20,
+      "constructionContingency": 0.05,
+      "phasingTemporaryWorkContingency": 0.05,
+      "generalRequirements": 0.06,
+      "generalConditions": 0.05,
+      "insuranceAndBond": 0.04,
+      "contractorFee": 0.04
+    }
+  },
+  "scenarios": {
+    "alt_1_strengthen": {
+      "label": "Alternative 1: Strengthen",
+      "officialTotalCost": 306020000,
+      "officialAcres": 42.8,
+      "defaultSelections": {
+        "dp_1_area_a": "opt_a_excluded",
+        "dp_2_area_b": "opt_b_alt1",
+        "dp_3_area_g": "opt_g_baseline",
+        "dp_4_area_c": "opt_c_improve",
+        "dp_5_area_d": "opt_d_alt1",
+        "dp_6_area_ef_cap": "opt_ef_alt1_courts_only",
+        "dp_7_area_h": "opt_h_alt1_play",
+        "dp_8_area_i": "opt_i_alt1_play_bridge",
+        "dp_9_area_j": "opt_j_alt1_cc_sw",
+        "dp_10_area_k": "opt_k_baseline",
+        "dp_11_area_l": "opt_l_baseline"
+      }
+    },
+    "alt_2_reconnect": {
+      "label": "Alternative 2: Reconnect",
+      "officialTotalCost": 402038000,
+      "officialAcres": 51.1,
+      "defaultSelections": {
+        "dp_1_area_a": "opt_a_alt2_ramp_rework",
+        "dp_2_area_b": "opt_b_alt2",
+        "dp_3_area_g": "opt_g_baseline",
+        "dp_4_area_c": "opt_c_improve",
+        "dp_5_area_d": "opt_d_alt2",
+        "dp_6_area_ef_cap": "opt_ef_alt2_landbridge",
+        "dp_7_area_h": "opt_h_alt2_play",
+        "dp_8_area_i": "opt_i_alt2_soccer",
+        "dp_9_area_j": "opt_j_alt2_cc_sw",
+        "dp_10_area_k": "opt_k_baseline",
+        "dp_11_area_l": "opt_l_baseline"
+      }
+    },
+    "alt_3_transform": {
+      "label": "Alternative 3: Transform",
+      "officialTotalCost": 799050000,
+      "officialAcres": 60.5,
+      "defaultSelections": {
+        "dp_1_area_a": "opt_a_alt3_cc_ne",
+        "dp_2_area_b": "opt_b_alt3",
+        "dp_3_area_g": "opt_g_baseline",
+        "dp_4_area_c": "opt_c_improve",
+        "dp_5_area_d": "opt_d_alt3",
+        "dp_6_area_ef_cap": "opt_ef_alt3_freeway_cap",
+        "dp_7_area_h": "opt_h_alt3_lawn",
+        "dp_8_area_i": "opt_i_alt3_play",
+        "dp_9_area_j": "opt_j_alt3_tbd_sw",
+        "dp_10_area_k": "opt_k_baseline",
+        "dp_11_area_l": "opt_l_baseline"
+      }
+    }
+  },
+  "globalExclusions": [
+    "Project Soft Costs & Soft Cost Contingencies",
+    "Modifications to existing 60\" storm drain outlet & protective structure",
+    "Modification to existing high-voltage power lines at Los Angeles River Site",
+    "Caltrans scope: freeway on/off ramp demolition, reconfiguration, re-routing, and freeway traffic controls",
+    "Site work at Griffith Park outside identified boundaries (north of Los Feliz Blvd)",
+    "Renovation of existing Mulholland Fountain (separate LADWP budget)",
+    "Renovation of existing Griffith Park Plunge pool complex (separate LABOE budget)",
+    "Excavation/disposal of hazardous materials, environmental mitigation, and land/easement acquisition",
+    "Cost escalation beyond January 2030 construction start date"
+  ],
+  "decisionPoints": [
+    {
+      "id": "dp_4_area_c",
+      "order": 4,
+      "areaCode": "C",
+      "boardMatchPattern": "Decision Point 4|Area C|Los Feliz Corridor",
+      "title": "Decision Point 4: Area C, Los Feliz Corridor",
+      "romLineItemName": "North Griffith Park Connection & Streetwork",
+      "status": "CONFIRMED_FROM_SCREENSHOT",
+      "options": [
+        {
+          "id": "opt_c_none",
+          "direction": "left",
+          "connectorMatchPattern": "NOT IN ANY ALTERNATIVE|Keep the corridor as it is today",
+          "scenarioTag": "NOT IN ANY ALTERNATIVE",
+          "label": "Keep the corridor as it is today",
+          "escalatedCost2030": 0,
+          "acres": 0.0,
+          "applicableAlternatives": [],
+          "dependencies": [
+            "None, existing conditions remain"
+          ],
+          "exclusions": [],
+          "incompatibleOptions": [],
+          "downstreamHints": [
+            "No Crystal Springs Dr or Riverside Dr realignment; Area G Mulholland Fountain interface remains unchanged."
+          ]
+        },
+        {
+          "id": "opt_c_improve",
+          "direction": "right",
+          "connectorMatchPattern": "ALL THREE ALTERNATIVES|Improve the corridor as proposed",
+          "scenarioTag": "ALL THREE ALTERNATIVES",
+          "label": "Improve the corridor as proposed",
+          "escalatedCost2030": 28602000,
+          "acres": 8.5,
+          "applicableAlternatives": [
+            "alt_1_strengthen",
+            "alt_2_reconnect",
+            "alt_3_transform"
+          ],
+          "dependencies": [
+            "LADOT review of crossings on Los Feliz Boulevard",
+            "Coordination with the Crystal Springs Drive improvements and the Mulholland Fountain project {1G}"
+          ],
+          "exclusions": [
+            "Site work north of Los Feliz Blvd excluded from ROM"
+          ],
+          "incompatibleOptions": [],
+          "downstreamHints": [
+            "Triggers coordination with Decision Point Area G (Mulholland Fountain {1G})."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dp_3_area_g",
+      "order": 3,
+      "areaCode": "G",
+      "boardMatchPattern": "Area G|Mulholland Fountain|Mullholand Fountain|1G",
+      "title": "TODO [Verify DP#]: Area G, Mulholland Fountain {1G}",
+      "romLineItemName": "Mullholand Fountain",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_g_none",
+          "direction": "left",
+          "connectorMatchPattern": "NOT IN ANY ALTERNATIVE|No Fountain Site Work",
+          "scenarioTag": "NOT IN ANY ALTERNATIVE",
+          "label": "Keep Mulholland Fountain surround as-is",
+          "escalatedCost2030": 0,
+          "acres": 0.0,
+          "applicableAlternatives": [],
+          "dependencies": ["None, existing conditions remain"],
+          "exclusions": [],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_g_baseline",
+          "direction": "right",
+          "connectorMatchPattern": "ALL THREE ALTERNATIVES|Mulholland Fountain",
+          "scenarioTag": "ALL THREE ALTERNATIVES",
+          "label": "Improve Mulholland Fountain Park Surround (3.7–3.8 ac)",
+          "escalatedCost2030": 12800000,
+          "acres": 3.7,
+          "applicableAlternatives": [
+            "alt_1_strengthen",
+            "alt_2_reconnect",
+            "alt_3_transform"
+          ],
+          "dependencies": [
+            "LADWP coordination for existing Mulholland Fountain boundary",
+            "Interface with Area C Crystal Springs / Los Feliz streetwork"
+          ],
+          "exclusions": [
+            "Renovation to existing Mulholland Fountain structure (LADWP separate budget)"
+          ],
+          "incompatibleOptions": []
+        }
+      ]
+    },
+    {
+      "id": "dp_1_area_a",
+      "order": 1,
+      "areaCode": "A",
+      "boardMatchPattern": "Area A|NE On-Off Ramp|Community Center.*NE",
+      "title": "TODO [Verify DP#]: Area A, NE Quadrant (Ramp Rework vs. NE Community Center)",
+      "romLineItemName": "NE On-Off Ramp Rework / Community Center (Alt 3)",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_a_excluded",
+          "direction": "left",
+          "connectorMatchPattern": "ALTERNATIVE 1|Excluded.*Ramp",
+          "scenarioTag": "ALTERNATIVE 1 ONLY",
+          "label": "Exclude NE On-Off Ramp Rework (Strengthen baseline)",
+          "escalatedCost2030": 0,
+          "acres": 0.0,
+          "applicableAlternatives": ["alt_1_strengthen"],
+          "dependencies": ["Maintains existing I-5 / Los Feliz ramp geometry"],
+          "exclusions": ["Area A NE On-Off Ramp Rework excluded"],
+          "incompatibleOptions": ["opt_j_alt3_tbd_sw"]
+        },
+        {
+          "id": "opt_a_alt2_ramp_rework",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 2|NE On-Off Ramp Rework",
+          "scenarioTag": "ALTERNATIVE 2 ONLY",
+          "label": "NE On-Off Ramp Rework & Riverfront Park (6.5 ac)",
+          "escalatedCost2030": 24454000,
+          "acres": 6.5,
+          "applicableAlternatives": ["alt_2_reconnect"],
+          "dependencies": [
+            "Caltrans separate-budget demolition of existing I-5 on/off ramps",
+            "Overpass lightweight fill (+4') coordination"
+          ],
+          "exclusions": [
+            "Caltrans freeway ramp demolition & traffic control (separate budget)",
+            "Re-pave sidewalk at N Los Feliz Blvd & landscaping north of Los Feliz Blvd"
+          ],
+          "incompatibleOptions": ["opt_j_alt3_tbd_sw"]
+        },
+        {
+          "id": "opt_a_alt3_cc_ne",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 3|Area A.*Community Center",
+          "scenarioTag": "ALTERNATIVE 3 ONLY",
+          "label": "Relocate Community Center & Parking to Area A/A.1 (5.1 ac + 37,650 SF)",
+          "escalatedCost2030": 99795000,
+          "acres": 5.1,
+          "applicableAlternatives": ["alt_3_transform"],
+          "dependencies": [
+            "Caltrans separate-budget I-5 ramp demolition prior to site grading",
+            "Frees SW Area J for TBD Program"
+          ],
+          "exclusions": [
+            "Caltrans freeway ramp demolition & traffic control (separate budget)",
+            "Work north of Los Feliz Blvd & N Los Feliz sidewalk"
+          ],
+          "incompatibleOptions": ["opt_j_alt1_cc_sw", "opt_j_alt2_cc_sw"]
+        }
+      ]
+    },
+    {
+      "id": "dp_2_area_b",
+      "order": 2,
+      "areaCode": "B",
+      "boardMatchPattern": "Area B|Griffith Park Plunge",
+      "title": "TODO [Verify DP#]: Area B, Griffith Park Plunge Surround",
+      "romLineItemName": "Griffith Park Plunge",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_b_alt1",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 1.*Plunge",
+          "scenarioTag": "ALTERNATIVE 1",
+          "label": "Plunge Surround — Strengthen (4.0 ac)",
+          "escalatedCost2030": 11604000,
+          "acres": 4.0,
+          "applicableAlternatives": ["alt_1_strengthen"],
+          "dependencies": ["LABOE coordination around existing pool complex"],
+          "exclusions": ["Renovation to existing pool complex (LABOE separate budget)"],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_b_alt2",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 2.*Plunge",
+          "scenarioTag": "ALTERNATIVE 2",
+          "label": "Plunge Surround — Reconnect (4.0 ac)",
+          "escalatedCost2030": 12625000,
+          "acres": 4.0,
+          "applicableAlternatives": ["alt_2_reconnect"],
+          "dependencies": ["LABOE coordination; S Los Feliz Blvd sidewalk interface"],
+          "exclusions": ["Renovation to existing pool complex (LABOE separate budget)"],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_b_alt3",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 3.*Plunge",
+          "scenarioTag": "ALTERNATIVE 3",
+          "label": "Plunge Surround — Transform (3.6 ac)",
+          "escalatedCost2030": 13916000,
+          "acres": 3.6,
+          "applicableAlternatives": ["alt_3_transform"],
+          "dependencies": ["LABOE coordination; 4,300 SF new program area carried under Area 3E"],
+          "exclusions": ["Renovation to existing pool complex (LABOE separate budget)"],
+          "incompatibleOptions": []
+        }
+      ]
+    },
+    {
+      "id": "dp_5_area_d",
+      "order": 5,
+      "areaCode": "D",
+      "boardMatchPattern": "Area D|NE Lawn and Paths",
+      "title": "TODO [Verify DP#]: Area D, NE Lawn and Paths",
+      "romLineItemName": "NE Lawn and Paths",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_d_alt1",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 1.*NE Lawn",
+          "scenarioTag": "ALTERNATIVE 1",
+          "label": "NE Lawn & Paths — Strengthen (2.8 ac, demos existing playground & 45k SF courts)",
+          "escalatedCost2030": 10474000,
+          "acres": 2.8,
+          "applicableAlternatives": ["alt_1_strengthen"],
+          "dependencies": ["Requires replacement courts in Area E/F"],
+          "exclusions": [],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_d_alt2",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 2.*NE Lawn",
+          "scenarioTag": "ALTERNATIVE 2",
+          "label": "NE Lawn & Paths — Reconnect (2.4 ac)",
+          "escalatedCost2030": 9943000,
+          "acres": 2.4,
+          "applicableAlternatives": ["alt_2_reconnect"],
+          "dependencies": ["Riverside Dr sidewalk & curb interface"],
+          "exclusions": [],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_d_alt3",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 3.*NE Lawn",
+          "scenarioTag": "ALTERNATIVE 3",
+          "label": "NE Lawn & Paths — Transform (3.9 ac)",
+          "escalatedCost2030": 15076000,
+          "acres": 3.9,
+          "applicableAlternatives": ["alt_3_transform"],
+          "dependencies": ["Interfaces with 13.2-ac I-5 Freeway Cap (Area E)"],
+          "exclusions": [],
+          "incompatibleOptions": []
+        }
+      ]
+    },
+    {
+      "id": "dp_6_area_ef_cap",
+      "order": 6,
+      "areaCode": "E+F",
+      "boardMatchPattern": "Area E|Area F|Land Bridge|Freeway Cap|Tennis Courts",
+      "title": "TODO [Verify DP#]: Areas E & F, I-5 Crossing & Court Complex Strategy",
+      "romLineItemName": "NE/SE Tennis Courts (Alt 1) vs. Land Bridge (Alt 2) vs. I-5 Cap (Alt 3)",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_ef_alt1_courts_only",
+          "direction": "left",
+          "connectorMatchPattern": "ALTERNATIVE 1|No Freeway Crossing|NE.*SE Tennis",
+          "scenarioTag": "ALTERNATIVE 1 ONLY",
+          "label": "No I-5 Crossing: NE Tennis (1.3 ac, $7.32M) + SE Tennis (3.8 ac, $15.40M)",
+          "escalatedCost2030": 22718000,
+          "acres": 5.1,
+          "applicableAlternatives": ["alt_1_strengthen"],
+          "dependencies": ["Retains existing Tennis Pro Shop & Kiosk (no work)"],
+          "exclusions": ["Renovation of Tennis Pro Shop and Kiosk"],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_ef_alt2_landbridge",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 2|Land Bridge Connection",
+          "scenarioTag": "ALTERNATIVE 2 ONLY",
+          "label": "60,000 SF Land Bridge (Area F, 5.8 ac, $100.84M) + 9-Court Tennis (Area E, 1.9 ac, $9.76M)",
+          "escalatedCost2030": 110602000,
+          "acres": 7.7,
+          "applicableAlternatives": ["alt_2_reconnect"],
+          "dependencies": [
+            "Caltrans approval for 60,000 SF I-5 Land Bridge structure",
+            "Partial underground relocation of electrical lines along I-5 west side (250 LF)",
+            "Demolition of existing Sunnynook connector bridge"
+          ],
+          "exclusions": [
+            "Freeway traffic control for cap/landbridge construction",
+            "High-voltage power line modification at LA River site"
+          ],
+          "incompatibleOptions": ["opt_i_alt1_play_bridge"]
+        },
+        {
+          "id": "opt_ef_alt3_freeway_cap",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 3|Freeway Cap",
+          "scenarioTag": "ALTERNATIVE 3 ONLY",
+          "label": "13.2-ac I-5 Cap Sports Courts (Area E, $482.23M) + East Lawn (Area F, 5.2 ac, $26.30M)",
+          "escalatedCost2030": 508525000,
+          "acres": 18.4,
+          "applicableAlternatives": ["alt_3_transform"],
+          "dependencies": [
+            "Caltrans structural & air-rights approval for 356,650 SF I-5 Freeway Cap",
+            "Underground electrical relocation along I-5 west side (1,245 LF)",
+            "LAFD / LADBS tunnel life-safety review"
+          ],
+          "exclusions": [
+            "Fire-Life Safety Systems at site and cap (excluded from ROM)",
+            "Freeway traffic closures / re-routing for cap construction",
+            "Relocation of electrical lines along LA River",
+            "Renovation of Tennis Pro Shop and Kiosk"
+          ],
+          "incompatibleOptions": ["opt_i_alt1_play_bridge"]
+        }
+      ]
+    },
+    {
+      "id": "dp_7_area_h",
+      "order": 7,
+      "areaCode": "H",
+      "boardMatchPattern": "Area H|SW Play|SW Lawn",
+      "title": "TODO [Verify DP#]: Area H, Southwest Parcel Program",
+      "romLineItemName": "SW Play Program (Alt 1/2) / SW Lawn Program (Alt 3)",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_h_alt1_play",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 1.*SW Play",
+          "scenarioTag": "ALTERNATIVE 1",
+          "label": "SW Play Program — Strengthen (4.6 ac; 97,900 SF untouched)",
+          "escalatedCost2030": 13224000,
+          "acres": 4.6,
+          "applicableAlternatives": ["alt_1_strengthen"],
+          "dependencies": ["Riverside Blvd curb/sidewalk coordination"],
+          "exclusions": [],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_h_alt2_play",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 2.*SW Play",
+          "scenarioTag": "ALTERNATIVE 2",
+          "label": "SW Play Program — Reconnect (4.6 ac; expanded 53,000 SF play surfacing)",
+          "escalatedCost2030": 21286000,
+          "acres": 4.6,
+          "applicableAlternatives": ["alt_2_reconnect"],
+          "dependencies": ["Riverside Blvd curb/sidewalk coordination"],
+          "exclusions": [],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_h_alt3_lawn",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 3.*SW Lawn",
+          "scenarioTag": "ALTERNATIVE 3",
+          "label": "SW Lawn Program — Transform (5.0 ac; shifts play program to Area I)",
+          "escalatedCost2030": 9294000,
+          "acres": 5.0,
+          "applicableAlternatives": ["alt_3_transform"],
+          "dependencies": ["Requires SE Play relocation to Area I"],
+          "exclusions": [],
+          "incompatibleOptions": []
+        }
+      ]
+    },
+    {
+      "id": "dp_8_area_i",
+      "order": 8,
+      "areaCode": "I+I.1",
+      "boardMatchPattern": "Area I|Underground Parking|Soccer Field|SE Play",
+      "title": "TODO [Verify DP#]: Area I & I.1, SE Surface Program + 96,194 SF Underground Parking",
+      "romLineItemName": "SE Play / Soccer Field + Underground Parking Structure (I.1)",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_i_alt1_play_bridge",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 1.*SE Play",
+          "scenarioTag": "ALTERNATIVE 1",
+          "label": "SE Play ($45.74M) + 300 LF Connector Bridge + 96,194 SF UG Parking ($35.06M)",
+          "escalatedCost2030": 80797000,
+          "acres": 4.4,
+          "applicableAlternatives": ["alt_1_strengthen"],
+          "dependencies": [
+            "Relocate existing ranger house & demolish temporary GPACC",
+            "Demolish existing Sunnynook connector bridge & build new 20'W x 300' bridge"
+          ],
+          "exclusions": ["60\" storm drain outlet modifications"],
+          "incompatibleOptions": ["opt_ef_alt2_landbridge", "opt_ef_alt3_freeway_cap"]
+        },
+        {
+          "id": "opt_i_alt2_soccer",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 2.*Soccer",
+          "scenarioTag": "ALTERNATIVE 2",
+          "label": "60,000 SF Turf Soccer Field ($21.34M) + 96,194 SF UG Parking ($35.06M)",
+          "escalatedCost2030": 56396000,
+          "acres": 3.9,
+          "applicableAlternatives": ["alt_2_reconnect"],
+          "dependencies": [
+            "Relocate existing ranger house & demolish temporary GPACC",
+            "Bridge demolition carried under Area F Land Bridge"
+          ],
+          "exclusions": ["60\" storm drain outlet modifications"],
+          "incompatibleOptions": []
+        },
+        {
+          "id": "opt_i_alt3_play",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 3.*SE Play",
+          "scenarioTag": "ALTERNATIVE 3",
+          "label": "SE Play ($29.96M) + 96,194 SF UG Parking ($35.06M)",
+          "escalatedCost2030": 65021000,
+          "acres": 3.0,
+          "applicableAlternatives": ["alt_3_transform"],
+          "dependencies": ["Relocate existing ranger house & demolish temporary GPACC"],
+          "exclusions": ["60\" storm drain outlet modifications"],
+          "incompatibleOptions": []
+        }
+      ]
+    },
+    {
+      "id": "dp_9_area_j",
+      "order": 9,
+      "areaCode": "J+J.1",
+      "boardMatchPattern": "Area J|Community Center.*SW|SW TBD",
+      "title": "TODO [Verify DP#]: Area J & J.1, Southwest Community Center vs. TBD Program",
+      "romLineItemName": "Community Center & Building (J/J.1) / SW TBD Program (Alt 3)",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_j_alt1_cc_sw",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 1.*Community Center",
+          "scenarioTag": "ALTERNATIVE 1",
+          "label": "SW Community Center Site ($8.24M) + 41,510 SF Building & Garage ($86.71M)",
+          "escalatedCost2030": 94955000,
+          "acres": 2.5,
+          "applicableAlternatives": ["alt_1_strengthen"],
+          "dependencies": ["Demolish remnant plaza & stairs; Riverside Blvd curb work"],
+          "exclusions": ["FF&E, loose furniture, and architectural/design fees"],
+          "incompatibleOptions": ["opt_a_alt3_cc_ne"]
+        },
+        {
+          "id": "opt_j_alt2_cc_sw",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 2.*Community Center",
+          "scenarioTag": "ALTERNATIVE 2",
+          "label": "SW Community Center Site ($7.77M) + 41,510 SF Building & Garage ($86.71M)",
+          "escalatedCost2030": 94484000,
+          "acres": 2.5,
+          "applicableAlternatives": ["alt_2_reconnect"],
+          "dependencies": ["Demolish remnant plaza & stairs; Riverside Blvd curb work"],
+          "exclusions": ["FF&E, loose furniture, and architectural/design fees"],
+          "incompatibleOptions": ["opt_a_alt3_cc_ne"]
+        },
+        {
+          "id": "opt_j_alt3_tbd_sw",
+          "direction": "right",
+          "connectorMatchPattern": "ALTERNATIVE 3.*SW TBD",
+          "scenarioTag": "ALTERNATIVE 3 ONLY",
+          "label": "SW TBD Program (2.1 ac, 31,000 SF program pad)",
+          "escalatedCost2030": 15175000,
+          "acres": 2.1,
+          "applicableAlternatives": ["alt_3_transform"],
+          "dependencies": ["Requires Community Center relocation to Area A/A.1"],
+          "exclusions": [],
+          "incompatibleOptions": ["opt_a_excluded", "opt_a_alt2_ramp_rework"]
+        }
+      ]
+    },
+    {
+      "id": "dp_10_area_k",
+      "order": 10,
+      "areaCode": "K+K.1",
+      "boardMatchPattern": "Area K|Friendship Auditorium",
+      "title": "TODO [Verify DP#]: Area K & K.1, Friendship Auditorium Site & Interior Renovation",
+      "romLineItemName": "Friendship Auditorium (K) + Renovation (K.1)",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_k_baseline",
+          "direction": "right",
+          "connectorMatchPattern": "ALL THREE ALTERNATIVES.*Friendship",
+          "scenarioTag": "ALL THREE ALTERNATIVES",
+          "label": "Friendship Auditorium Site (2.3 ac, $8.78M) + 13,500 SF Renovation ($12.30M)",
+          "escalatedCost2030": 21079000,
+          "acres": 2.3,
+          "applicableAlternatives": [
+            "alt_1_strengthen",
+            "alt_2_reconnect",
+            "alt_3_transform"
+          ],
+          "dependencies": ["Ranger station relocation carried under Area I"],
+          "exclusions": ["Existing 13,000 SF auditorium exterior/separate-project scope"],
+          "incompatibleOptions": []
+        }
+      ]
+    },
+    {
+      "id": "dp_11_area_l",
+      "order": 11,
+      "areaCode": "L",
+      "boardMatchPattern": "Area L|Sunnynook Park",
+      "title": "TODO [Verify DP#]: Area L, Sunnynook Park and Bike Path",
+      "romLineItemName": "Sunnynook Park and Bike Path",
+      "status": "TODO_VERIFY_DECK_NODE_TITLE",
+      "options": [
+        {
+          "id": "opt_l_baseline",
+          "direction": "right",
+          "connectorMatchPattern": "ALL THREE ALTERNATIVES.*Sunnynook",
+          "scenarioTag": "ALL THREE ALTERNATIVES",
+          "label": "Sunnynook Park & 20'W Bike Path (4.9–5.0 ac)",
+          "escalatedCost2030": 9767000,
+          "acres": 5.0,
+          "applicableAlternatives": [
+            "alt_1_strengthen",
+            "alt_2_reconnect",
+            "alt_3_transform"
+          ],
+          "dependencies": [
+            "LA River corridor coordination; no stormwater/sewer/water utility work"
+          ],
+          "exclusions": [
+            "Modification to existing high-voltage power lines at Los Angeles River Site"
+          ],
+          "incompatibleOptions": []
+        }
+      ]
+    }
+  ]
+}
